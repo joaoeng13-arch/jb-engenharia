@@ -41,11 +41,6 @@
     .hx-fade{position:absolute;z-index:3;left:0;right:0;bottom:0;height:46%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,8,14,.74))}
     .hx-ui{position:absolute;z-index:4;inset:0;pointer-events:none}
     .hx-ui>*{pointer-events:auto}
-    .hx-pills{position:absolute;top:calc(var(--nav-h,88px) + 14px);right:max(24px,calc((100% - 1250px)/2));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
-    .hx-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:#fff;font-size:13px;font-weight:620;line-height:1.2;transition:background .2s,transform .2s}
-    .hx-pill:hover,.hx-pill:focus-visible{background:rgba(255,255,255,.28);transform:translateY(-1px)}
-    .hx-pill b{font-size:10px;font-weight:650;opacity:.7;letter-spacing:.04em}
-    .hx-pill small{font-size:11px;font-weight:500;opacity:.75}
     .hx-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:680;color:#fff;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
     .hx-link:hover .arrow-mark{transform:translate(2px,-2px)}
     .hx-copy{position:absolute;right:max(24px,calc((100% - 1250px)/2));bottom:36px;width:min(440px,42%);text-align:right}
@@ -54,9 +49,7 @@
     .hx-title .muted-hero{color:#d0d0d0}
     .hx-sub{margin:0 0 18px;font-size:14px;line-height:1.65;color:#dedede;text-shadow:0 1px 14px rgba(0,0,0,.4)}
     .hx-ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-    .hx-ctas .btn{border-radius:999px;min-height:46px;padding:11px 19px}
-    .btn-glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-    .btn-glass:hover{background:rgba(255,255,255,.24)}
+    .btn-glass{color:#fff}
     /* DETAILS / ABOUT */
     .section-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.outline-number{font-size:clamp(55px,11vw,150px);font-weight:800;line-height:1;color:#f1f1f1;letter-spacing:-.11em;user-select:none}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(45px,6vw,100px);align-items:center}.about-photo{position:relative;min-height:550px;border-radius:5px;background:linear-gradient(0deg,#0007,#0000 45%),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1300&q=85') center / cover;background-color:#a5a5a5;box-shadow:var(--shadow)}.about-photo:after{content:"";position:absolute;inset:auto -15px -15px auto;width:130px;height:135px;border-right:2px solid #222;border-bottom:2px solid #222;z-index:-1}.about-plaque{position:absolute;bottom:25px;left:25px;padding:20px 24px;background:#111;color:#fff;box-shadow:var(--shadow);border-radius:4px}.about-plaque strong{font-size:32px;line-height:1;display:block}.about-plaque span{font-size:11px;letter-spacing:.09em;text-transform:uppercase}.about-copy .intro{margin:0 0 16px}.about-copy p{color:#626262;line-height:1.85}.about-copy p strong{color:#242424}.pill-list{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}.pill{display:inline-flex;gap:9px;align-items:center;background:#f6f6f6;border:1px solid #eaeaea;border-radius:50px;padding:8px 13px;color:#292929;font-size:12px;font-weight:650}.pill .icon{width:15px;height:15px}.about-engineer-btn{margin-top:28px}
     /* SERVICES */
@@ -98,14 +91,30 @@
       .hx-stage{min-height:0}
       .hx-fade{height:34%;background:linear-gradient(180deg,transparent,#070a10)}
       .hx-ui{position:static;display:flex;flex-direction:column;gap:18px;padding:6px 18px 40px}
-      .hx-pills,.hx-copy{position:static;width:auto;max-width:none}
-      .hx-pills{order:-1;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
-      .hx-pill{flex:0 0 auto;background:rgba(255,255,255,.1)}
+      .hx-copy{position:static;width:auto;max-width:none}
       .hx-copy{text-align:left;order:-1}
       .hx-title{font-size:1.6rem}
       .hx-ctas{justify-content:flex-start}
       .hx-ctas .btn{flex:1 1 auto}
       }
+    /* BOTÕES v4.1 — pílula moderna com seta em círculo */
+    .btn{border-radius:999px;min-height:52px;padding:8px 24px;gap:10px;font-size:14px;font-weight:650;letter-spacing:-.005em;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .25s,border-color .25s,box-shadow .3s,color .25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:has(.arrow-mark){padding-right:6px}
+    .btn .arrow-mark{box-sizing:content-box;width:15px;height:15px;padding:11.5px;margin-left:8px;border-radius:50%;flex:0 0 auto;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s}
+    .btn:hover .arrow-mark{transform:rotate(45deg)}
+    .btn-light{background:#fff;color:#0e0e0e;box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
+    .btn-light:hover{background:#f1f1f1}
+    .btn-light .arrow-mark,.btn-outline-dark .arrow-mark{background:#0e0e0e;color:#fff}
+    .btn-dark{background:#0e0e0e;color:#fff;box-shadow:0 12px 30px -16px rgba(0,0,0,.7)}
+    .btn-dark:hover{background:#262626}
+    .btn-dark .arrow-mark,.btn-outline-light .arrow-mark,.btn-glass .arrow-mark{background:#fff;color:#0e0e0e}
+    .btn-outline-dark{background:#fff;border-color:#d8d8d8;color:#0e0e0e}
+    .btn-outline-dark:hover{border-color:#0e0e0e;background:#fff}
+    .btn-outline-light,.btn-glass{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.34);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .btn-outline-light:hover,.btn-glass:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
+    .nav-cta{min-height:46px;font-size:13px;padding-left:18px}
+    .nav-cta .arrow-mark{width:13px;height:13px;padding:9.5px}
     .hx-word,.hx-word *,.hx-stage,.hx-scene{transition-property:none!important}
     @media(prefers-reduced-motion:reduce){.hx{animation-duration:22s!important}}
   </style>
@@ -168,7 +177,6 @@
         <div class="hx-fade" aria-hidden="true"></div>
       </div>
       <div class="hx-ui">
-        <nav class="hx-pills" id="hx-pills" aria-label="Categorias de obras"></nav>
         <div class="hx-copy">
           <span class="hx-eyebrow" id="hero-eyebrow">ENGENHARIA COM PROPÓSITO</span>
           <p class="hx-title" id="hero-title">Construindo o sonho <span class="muted-hero">da casa própria.</span></p>
@@ -224,11 +232,11 @@
     function refreshWhatsapp(){document.querySelectorAll('.js-whatsapp').forEach(a=>{const u=waLink(a.dataset.message||'general',a.dataset.work||'');a.href=u||'#contato';if(!u){a.removeAttribute('target')}else{a.target='_blank';a.rel='noopener noreferrer'}})}
     function applyConfigs(){const e=state.empresa,h=state.inicio,c=state.contatos,a=state.aparencia;
       text('brand-extra','CONSTRUÇÃO LTDA');text('hero-eyebrow',h.eyebrow);const t=$('hero-title');clear(t);t.append(document.createTextNode((h.title||'').trim()+' '));const muted=document.createElement('span');muted.className='muted-hero';muted.textContent=h.title_highlight||'';t.append(muted);
-      text('hero-subtitle',h.subtitle);text('hero-note',h.hero_note);text('hero-primary',h.primary_button||'Conheça nossas obras');$('hero-primary').append(icon('arrow','sm'));$('hero-secondary').querySelector('span').textContent=h.secondary_button||'Solicitar orçamento';
+      text('hero-subtitle',h.subtitle);text('hero-note',h.hero_note);text('hero-primary',h.primary_button||'Conheça nossas obras');{const ar=icon('arrow','sm');ar.classList.add('arrow-mark');$('hero-primary').append(ar)}$('hero-secondary').querySelector('span').textContent=h.secondary_button||'Solicitar orçamento';
       const hero=safePath(h.hero_image);if(hero&&$('hero-media'))$('hero-media').style.backgroundImage=`url(${JSON.stringify(hero)})`;
       const stats=$('hero-stats');if(stats&&Array.isArray(h.stats)){clear(stats);h.stats.forEach(item=>{const d=document.createElement('div');d.className='hero-stat';const b=document.createElement('b');b.textContent=item.value||'';const sp=document.createElement('span');sp.textContent=item.label||'';d.append(b,sp);stats.append(d)})}
       text('about-title',e.about_title);text('about-p1',e.about_intro);text('about-p2',e.about_text);text('about-since',e.since);text('services-title',h.services_title);text('services-intro',h.services_intro);text('works-title',h.works_title);text('works-intro',h.works_intro);text('strength-title',h.strength_title);text('strength-intro',h.strength_intro);text('contact-title',h.contact_title);text('contact-description',h.contact_description);
-      const photo=safePath(e.about_image);if(photo)$('about-photo').style.backgroundImage=`linear-gradient(0deg,#0007,#0000 45%),url(${JSON.stringify(photo)})`;
+      const photo=safePath(e.about_image);if(photo){$('about-photo').style.backgroundImage=`linear-gradient(0deg,#0007,#0000 45%),url(${JSON.stringify(photo)})`;brandAboutPhoto(photo)}
       const values=$('about-values');clear(values);(e.values||[]).forEach(v=>{const pill=document.createElement('span');pill.className='pill';pill.append(icon('check'));pill.append(document.createTextNode(String(typeof v==='string'?v:(v.value||v.title||''))));values.append(pill)});
       text('nav-cta-label',c.labels?.header||'Falar com a JB');text('contact-cta-label',c.labels?.contact||'Solicitar orçamento');text('about-engineer-label',c.labels?.engineer||'Falar com o engenheiro');text('modal-work-label',c.labels?.work||'Conversar sobre esta obra');text('contact-phone',c.phone_display||c.whatsapp_number);text('footer-phone',c.phone_display||c.whatsapp_number);text('contact-insta-name',c.instagram_handle);text('footer-instagram-text',c.instagram_handle);text('contact-city',c.location);text('footer-city',c.location);text('contact-region',c.region);text('footer-description',e.name+'. '+e.footer_text);text('footer-hours',c.hours);setDisplay('footer-hours',!!c.hours);
       const insta=urlAllowed(c.instagram_url);for(const id of ['contact-instagram','contact-insta-button','footer-instagram','footer-instagram-text']){const el=$(id);if(el&&insta)el.href=insta;setDisplay(id,!!insta&&c.show_instagram!==false)}
@@ -269,12 +277,19 @@
       const roofY=baseline-cap*(mobile?.24:.31),S=mobile?w*2:Math.max(w*1.14,900),Hs=S*933/1400,y=roofY-Hs*.036;let x=w*.5-S*(mobile?.4:.44);x=Math.min(0,Math.max(x,w-S));
       sec.style.setProperty('--scene-w',S+'px');sec.style.setProperty('--scene-x',x+'px');sec.style.setProperty('--scene-y',y+'px');
       const h=mobile?Math.min(y+Hs,roofY+Hs*.6):Math.min(Math.max(window.innerHeight,620),y+Hs);stage.style.height=Math.round(h)+'px';}
-    function goToCategory(cat){const sec=$('obras');if(sec)sec.scrollIntoView({behavior:'smooth'});const btn=[...document.querySelectorAll('#work-filters [data-filter]')].find(b=>b.dataset.filter===cat);if(btn)btn.click()}
-    function renderHeroExtras(){const pills=$('hx-pills');if(!pills)return;clear(pills);
-      const all=state.works.filter(w=>w.published!==false&&w.visible!==false);const counts={};all.forEach(w=>{if(w.category)counts[w.category]=(counts[w.category]||0)+1});
-      let cats=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3);const real=cats.length>0;if(!real)cats=[['Residencial',0],['Reformas',0],['Infraestrutura',0]];
-      cats.forEach(([cat,n],i)=>{const a=document.createElement('a');a.className='hx-pill';a.href=real?'#obras':'#servicos';const b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0');a.append(b,document.createTextNode(cat));if(real){const s=document.createElement('small');s.textContent=n+(n===1?' obra':' obras');a.append(s);a.addEventListener('click',e=>{e.preventDefault();goToCategory(cat)})}pills.append(a)});
-      heroLayout();}
+    function renderHeroExtras(){heroLayout()}
+    /* Foto "Sobre": aplica a logomarca da JB na camisa (só na foto ilustrativa padrão) */
+    function brandAboutPhoto(url){if(!/photo-1503387762-592deb58ef4e/.test(url||''))return;const el=$('about-photo');if(!el||!window.HTMLCanvasElement)return;
+      const load=(src,co)=>new Promise((ok,fail)=>{const i=new Image();if(co)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=fail;i.src=src});
+      Promise.all([load('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1300&q=85',true),load(safePath(state.aparencia.logo_dark)||'/assets/logo-jb-preta.png')]).then(([img,logo])=>{
+        const W=1300,H=731,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
+        const x0=680,y0=68,x1=816,y1=132,w=x1-x0,h=y1-y0,d=x.getImageData(0,0,W,H).data,out=x.createImageData(w,h);
+        const px=(X,Y,k)=>{let s=0;for(let a=-2;a<=2;a++)s+=d[(Y*W+X+a)*4+k]+d[((Y+a)*W+X)*4+k];return s/10};
+        for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const t=xx/(w-1),s=yy/(h-1),o=(yy*w+xx)*4;for(let k=0;k<3;k++){const v=(1-t)*px(x0-3,y0+yy,k)+t*px(x1+3,y0+yy,k)+(1-s)*px(x0+xx,y0-3,k)+s*px(x0+xx,y1+3,k)-((1-t)*(1-s)*px(x0-3,y0-3,k)+t*(1-s)*px(x1+3,y0-3,k)+(1-t)*s*px(x0-3,y1+3,k)+t*s*px(x1+3,y1+3,k));out.data[o+k]=v+(Math.random()-.5)*3}out.data[o+3]=255}
+        const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(out,0,0);const m=document.createElement('canvas');m.width=w;m.height=h;const mx=m.getContext('2d');mx.filter='blur(6px)';mx.fillRect(9,9,w-18,h-18);mx.filter='blur(1px)';mx.globalCompositeOperation='source-in';mx.drawImage(tmp,0,0);x.drawImage(m,x0,y0);
+        const lw=120,lh=lw*logo.naturalHeight/logo.naturalWidth,L=document.createElement('canvas');L.width=Math.ceil(lw);L.height=Math.ceil(lh);const l2=L.getContext('2d');l2.drawImage(logo,0,0,lw,lh);l2.globalCompositeOperation='source-in';l2.fillStyle='#26324f';l2.fillRect(0,0,lw,lh);
+        x.save();x.globalCompositeOperation='multiply';x.globalAlpha=.82;x.filter='blur(.6px)';x.translate(747,99);x.rotate(-3*Math.PI/180);x.drawImage(L,-lw/2,-lh/2);x.restore();
+        c.toBlob(b=>{if(b)el.style.backgroundImage=`linear-gradient(0deg,#0007,#0000 45%),url(${JSON.stringify(URL.createObjectURL(b))})`},'image/jpeg',.9)}).catch(()=>{})}
     (function heroInit(){const header=document.querySelector('.site-header');const onScroll=()=>header&&header.classList.toggle('is-top',window.scrollY<40);onScroll();window.addEventListener('scroll',onScroll,{passive:true});
       let t;window.addEventListener('resize',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(heroLayout)});heroLayout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(heroLayout);window.addEventListener('load',heroLayout);
       const tg=$('mobile-toggle');if(tg&&header)tg.addEventListener('click',()=>header.classList.toggle('menu-open',$('nav-items').classList.contains('is-open')));
