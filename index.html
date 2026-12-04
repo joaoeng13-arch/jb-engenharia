@@ -378,13 +378,13 @@
     const heroCanvas=document.createElement('canvas').getContext('2d');
     function heroLayout(){const stage=$('hx-stage'),word=$('hx-word'),sec=$('inicio');if(!stage||!word)return;
       const w=stage.clientWidth,mobile=w<760,header=document.querySelector('.site-header'),navH=header?header.offsetHeight:88;sec.style.setProperty('--nav-h',navH+'px');
-      word.classList.toggle('is-stacked',mobile);word.style.fontSize='100px';
-      const widest=mobile?Math.max(...[...word.querySelectorAll('.hx-w')].map(s=>s.getBoundingClientRect().width)):word.querySelector('.hx-line').getBoundingClientRect().width;
-      const F=Math.min(100*w*(mobile?.9:.94)/Math.max(widest,1),mobile?170:430);word.style.fontSize=F+'px';
+      word.classList.remove('is-stacked');word.style.fontSize='100px';
+      const widest=word.querySelector('.hx-line').getBoundingClientRect().width;
+      const F=Math.min(100*w*(mobile?.92:.94)/Math.max(widest,1),mobile?170:430);word.style.fontSize=F+'px';
       word.style.top=(navH+(mobile?16:Math.max(8,w*.01)))+'px';
       const cs=getComputedStyle(word);heroCanvas.font=`${cs.fontWeight} ${F}px ${cs.fontFamily}`;const cap=heroCanvas.measureText('JBEH').actualBoundingBoxAscent||F*.72;
       const st=stage.getBoundingClientRect(),baseline=word.querySelector('.hx-base').getBoundingClientRect().top-st.top;
-      const roofY=baseline-cap*(mobile?.24:.31),S=mobile?w*2:Math.max(w*1.14,900),Hs=S*933/1400,y=roofY-Hs*.036;let x=w*.5-S*(mobile?.4:.44);x=Math.min(0,Math.max(x,w-S));
+      const roofY=baseline-cap*.31,S=mobile?w*2:Math.max(w*1.14,900),Hs=S*933/1400,y=roofY-Hs*.036;let x=w*.5-S*(mobile?.4:.44);x=Math.min(0,Math.max(x,w-S));
       sec.style.setProperty('--scene-w',S+'px');sec.style.setProperty('--scene-x',x+'px');sec.style.setProperty('--scene-y',y+'px');
       const h=mobile?Math.min(y+Hs,roofY+Hs*.6):Math.min(Math.max(window.innerHeight,620),y+Hs);stage.style.height=Math.round(h)+'px';}
     function renderHeroExtras(){heroLayout()}
