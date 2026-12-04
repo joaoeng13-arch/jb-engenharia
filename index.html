@@ -38,8 +38,6 @@
     .hx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     .hx-svg .ln{opacity:var(--night)}
     .hx-svg .scr{mix-blend-mode:screen}
-    .hx-svg .dy{opacity:calc(1 - var(--night))}
-    .hx-fur{filter:brightness(calc(1 - var(--night)*.6)) blur(.3px)}
     .hx-fade{position:absolute;z-index:3;left:0;right:0;bottom:0;height:46%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,8,14,.74))}
     .hx-ui{position:absolute;z-index:4;inset:0;pointer-events:none}
     .hx-ui>*{pointer-events:auto}
@@ -171,163 +169,118 @@
           <div class="hx-tint"></div>
           <svg class="hx-svg" viewBox="0 0 1400 933" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
-              <filter id="hb2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
-              <filter id="hb5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-              <filter id="hb10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-              <filter id="hb22" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
-              <radialGradient id="hgCore"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></radialGradient>
-              <radialGradient id="hgHalo"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9e45" stop-opacity="0"/></radialGradient>
-              <radialGradient id="hgRoom" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#ffd9a3"/><stop offset=".55" stop-color="#e9a25c" stop-opacity=".75"/><stop offset="1" stop-color="#7a4a24" stop-opacity=".35"/></radialGradient>
-              <radialGradient id="hgPool"><stop offset="0" stop-color="#bff3ff"/><stop offset=".4" stop-color="#3fc6ff" stop-opacity=".8"/><stop offset="1" stop-color="#0a6cff" stop-opacity="0"/></radialGradient>
-              <linearGradient id="hgCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffbf73" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></linearGradient>
-              <linearGradient id="hgConeUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></linearGradient>
-              <linearGradient id="hgWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d4d" stop-opacity=".25"/><stop offset="1" stop-color="#ffb46a" stop-opacity=".7"/></linearGradient>
+              <filter id="hb3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+              <filter id="hb8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+              <filter id="hb16" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+              <radialGradient id="hgCore"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff4dc"/><stop offset=".6" stop-color="#ffd193" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hgPoolF"><stop offset="0" stop-color="#ffd9a3" stop-opacity=".8"/><stop offset="1" stop-color="#ff9e45" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hgRoom" cx=".5" cy=".1" r=".95"><stop offset="0" stop-color="#ffdcaa"/><stop offset=".6" stop-color="#eaa45e" stop-opacity=".7"/><stop offset="1" stop-color="#7a4a24" stop-opacity=".3"/></radialGradient>
+              <linearGradient id="hgCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6bb" stop-opacity=".9"/><stop offset=".35" stop-color="#ffc57d" stop-opacity=".42"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></linearGradient>
+              <linearGradient id="hgWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d4d" stop-opacity=".18"/><stop offset="1" stop-color="#ffb46a" stop-opacity=".5"/></linearGradient>
               <linearGradient id="hgRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
-              <linearGradient id="hgSheer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4eee4" stop-opacity=".75"/><stop offset=".25" stop-color="#ddd3c4" stop-opacity=".55"/><stop offset=".5" stop-color="#f6f1e8" stop-opacity=".8"/><stop offset=".75" stop-color="#d9cfbf" stop-opacity=".55"/><stop offset="1" stop-color="#f4eee4" stop-opacity=".75"/></linearGradient>
-              <linearGradient id="hgSofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a59b8f"/><stop offset="1" stop-color="#6f675e"/></linearGradient>
-              <linearGradient id="hgGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#cfe6ff" stop-opacity=".08"/><stop offset=".55" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#9cc4ea" stop-opacity=".05"/></linearGradient>
-              <linearGradient id="hgWoodF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3e2a1d"/></linearGradient>
             </defs>
-
-            <!-- Luz interna dos ambientes (noite) -->
+            <!-- Ambientes internos acesos (luz das lâmpadas de dentro) -->
             <g class="ln scr">
-              <rect x="352" y="240" width="268" height="91" fill="url(#hgRoom)" opacity=".85"/>
-              <rect x="702" y="240" width="150" height="91" fill="url(#hgRoom)" opacity=".75"/>
+              <rect x="352" y="240" width="268" height="91" fill="url(#hgRoom)" opacity=".7"/>
+              <rect x="702" y="240" width="150" height="91" fill="url(#hgRoom)" opacity=".6"/>
               <rect x="429" y="437" width="222" height="163" fill="url(#hgRoom)"/>
-              <rect x="303" y="437" width="124" height="163" fill="url(#hgRoom)" opacity=".55"/>
-              <rect x="653" y="437" width="178" height="163" fill="url(#hgRoom)" opacity=".6"/>
+              <rect x="303" y="437" width="124" height="163" fill="url(#hgRoom)" opacity=".45"/>
+              <rect x="653" y="437" width="178" height="163" fill="url(#hgRoom)" opacity=".5"/>
             </g>
-
-          </svg>
-          <svg class="hx-svg hx-fur" viewBox="0 0 1400 933" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <!-- Móveis -->
-            <g class="fur">
-              <!-- quarto: cortinas, cama, abajures -->
-              <rect x="353" y="240" width="40" height="91" fill="url(#hgSheer)"/>
-              <rect x="580" y="240" width="40" height="91" fill="url(#hgSheer)"/>
-              <rect x="703" y="240" width="32" height="91" fill="url(#hgSheer)"/>
-              <rect x="820" y="240" width="32" height="91" fill="url(#hgSheer)"/>
-              <rect x="432" y="288" width="128" height="44" rx="3" fill="#8b7d6d"/>
-              <rect x="436" y="292" width="120" height="6" rx="2" fill="#a29483" opacity=".7"/>
-              <rect x="426" y="314" width="140" height="18" rx="4" fill="#e9e3da"/>
-              <rect x="440" y="306" width="30" height="11" rx="5" fill="#f5f1ea"/>
-              <rect x="522" y="306" width="30" height="11" rx="5" fill="#f5f1ea"/>
-              <rect x="404" y="314" width="20" height="18" fill="url(#hgWoodF)"/>
-              <rect x="568" y="314" width="20" height="18" fill="url(#hgWoodF)"/>
-              <path d="M410 296h8l3 9h-14z" fill="#efe6d6"/><path d="M413 305h2v9h-2z" fill="#5b4a3a"/>
-              <path d="M574 296h8l3 9h-14z" fill="#efe6d6"/><path d="M577 305h2v9h-2z" fill="#5b4a3a"/>
-              <!-- quarto 2: poltrona e luminária de piso -->
-              <path d="M750 312q0-10 10-10h34q10 0 10 10v20h-54z" fill="#7d8790"/>
-              <rect x="746" y="316" width="10" height="16" rx="3" fill="#6a737b"/><rect x="798" y="316" width="10" height="16" rx="3" fill="#6a737b"/>
-              <path d="M816 282h1.6v50H816z" fill="#2c2722"/><path d="M808 270h18l-3 12h-12z" fill="#efe4d1"/>
-
-              <!-- sala: tapete, sofá, mesa de centro, quadro, planta, luminária arco -->
-              <rect x="478" y="466" width="74" height="46" fill="#d9cdbb" stroke="#3b2f25" stroke-width="2.5"/>
-              <path d="M484 500q14-22 28-8t34-14v34h-62z" fill="#b08a62" opacity=".8"/>
-              <path d="M452 600l18-12h150l18 12z" fill="#bfae95" opacity=".9"/>
-              <rect x="462" y="548" width="152" height="26" rx="6" fill="url(#hgSofa)"/>
-              <rect x="458" y="566" width="160" height="26" rx="5" fill="#8c8379"/>
-              <rect x="452" y="556" width="14" height="38" rx="5" fill="#7c746b"/><rect x="610" y="556" width="14" height="38" rx="5" fill="#7c746b"/>
-              <rect x="470" y="566" width="68" height="9" rx="3" fill="#a1988d"/><rect x="540" y="566" width="68" height="9" rx="3" fill="#a1988d"/>
-              <rect x="478" y="552" width="22" height="16" rx="4" fill="#c9b79c"/><rect x="578" y="552" width="22" height="16" rx="4" fill="#3f4a52"/>
-              <rect x="466" y="592" width="4" height="7" fill="#2a2420"/><rect x="606" y="592" width="4" height="7" fill="#2a2420"/>
-              <rect x="498" y="586" width="80" height="5" rx="2" fill="url(#hgWoodF)"/><rect x="504" y="591" width="4" height="8" fill="#2f2219"/><rect x="568" y="591" width="4" height="8" fill="#2f2219"/>
-              <path d="M444 576h26l-4 24h-18z" fill="#cfc6b8"/>
-              <path d="M457 578c-14-20-20-40-12-62 8 18 12 38 12 62zm0 0c4-26 14-44 30-54-6 22-16 40-30 54zm0 0c-4-22-2-44 6-64 6 22 4 44-6 64zm0 0c-12-10-24-14-36-12 10 10 22 14 36 12z" fill="#3f5a3a"/>
-              <path d="M636 600c-2-44-14-84-44-100" fill="none" stroke="#2b2622" stroke-width="2.4"/>
-              <ellipse cx="636" cy="599" rx="9" ry="2.5" fill="#2b2622"/>
-              <path d="M580 497q12-10 24 0z" fill="#2b2622"/>
-              <!-- jantar: mesa, cadeiras e pendente -->
-              <path d="M740 437v66" stroke="#2b2622" stroke-width="1.2"/>
-              <path d="M722 513q18-16 36 0z" fill="#2b2622"/>
-              <rect x="684" y="560" width="116" height="5" rx="1.5" fill="url(#hgWoodF)"/>
-              <rect x="692" y="565" width="4" height="35" fill="#2f2219"/><rect x="788" y="565" width="4" height="35" fill="#2f2219"/>
-              <path d="M672 548h18v28h-4v24h-3v-21h-8v21h-3z" fill="#4a3d32"/>
-              <path d="M794 548h18v52h-3v-21h-8v21h-3v-24h-4z" fill="#4a3d32"/>
-              <path d="M712 552h16v48h-3v-18h-10v18h-3z" fill="#56483b" opacity=".9"/>
-              <path d="M756 552h16v48h-3v-18h-10v18h-3z" fill="#56483b" opacity=".9"/>
-              <path d="M728 556q6-10 12 0z" fill="#e8e1d4"/><circle cx="760" cy="556" r="4" fill="#c7b9a3"/>
-              <!-- atrás do vidro esquerdo: poltrona e planta alta -->
-              <g opacity=".7"><path d="M326 600v-28q0-10 10-10h40q10 0 10 10v28z" fill="#7f776c"/><rect x="322" y="576" width="10" height="20" rx="3" fill="#6f675d"/><rect x="380" y="576" width="10" height="20" rx="3" fill="#6f675d"/>
-              <path d="M404 600l-4-22h22l-4 22z" fill="#cfc6b8"/><path d="M411 578c-8-22-6-44 4-66 4 22 2 44-4 66zm0 0c6-18 16-30 28-36-4 16-14 30-28 36zm0 0c-8-12-20-18-30-18 8 10 18 16 30 18z" fill="#3c5636"/></g>
-            </g>
-
-          </svg>
-          <svg class="hx-svg" viewBox="0 0 1400 933" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <!-- Reflexo dos vidros durante o dia -->
-            <g class="dy">
-              <rect x="352" y="240" width="268" height="91" fill="url(#hgGlass)"/>
-              <rect x="702" y="240" width="150" height="91" fill="url(#hgGlass)"/>
-              <rect x="303" y="437" width="124" height="163" fill="url(#hgGlass)"/>
-              <rect x="653" y="437" width="178" height="163" fill="url(#hgGlass)"/>
-            </g>
-            <!-- Madeira do forro aquecida pelas lâmpadas -->
+            <!-- Madeira do forro iluminada em volta de cada lâmpada -->
             <g class="ln scr">
-              <rect x="224" y="117" width="680" height="108" fill="url(#hgWood)" filter="url(#hb5)" opacity=".7"/>
-              <rect x="231" y="383" width="637" height="50" fill="url(#hgWood)" filter="url(#hb5)" opacity=".7"/>
+              <ellipse cx="305" cy="144" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="497" cy="144" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="678" cy="144" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="866" cy="144" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="357" cy="203" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="521" cy="203" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="683" cy="203" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="845" cy="203" rx="46" ry="16" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="286" cy="392" rx="46" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="458" cy="392" rx="46" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="628" cy="392" rx="46" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="799" cy="392" rx="46" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="342" cy="420" rx="46" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
+              <ellipse cx="636" cy="420" rx="46" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".75"/>
             </g>
-
-            <!-- Fachos das lâmpadas embutidas -->
-            <g class="ln scr" filter="url(#hb10)">
-              <path d="M291 198h12l40 132h-92z" fill="url(#hgCone)"/>
-              <path d="M493 198h12l40 132h-92z" fill="url(#hgCone)"/>
-              <path d="M677 198h12l40 132h-92z" fill="url(#hgCone)"/>
-              <path d="M838 198h12l40 132h-92z" fill="url(#hgCone)"/>
-              <path d="M283 404h12l52 196h-116z" fill="url(#hgCone)"/>
-              <path d="M493 404h12l52 196h-116z" fill="url(#hgCone)"/>
-              <path d="M668 404h12l52 196h-116z" fill="url(#hgCone)"/>
-              <path d="M843 404h12l52 196h-116z" fill="url(#hgCone)"/>
-              <path d="M466 440h8l40 160h-88z" fill="url(#hgCone)" opacity=".7"/>
-              <path d="M606 440h8l40 160h-88z" fill="url(#hgCone)" opacity=".7"/>
-              <path d="M1091 532h12l34 140h-80z" fill="url(#hgCone)" opacity=".8"/>
-              <path d="M1091 530h12l26-120h-64z" fill="url(#hgConeUp)" opacity=".7"/>
-              <path d="M940 452h10l30 140h-70z" fill="url(#hgCone)" opacity=".6"/>
+            <!-- Fachos de luz saindo de cada lâmpada -->
+            <g class="ln scr" filter="url(#hb8)">
+              <path d="M301 148h8L339 332H271z" fill="url(#hgCone)" opacity="0.55"/>
+              <path d="M493 148h8L531 332H463z" fill="url(#hgCone)" opacity="0.55"/>
+              <path d="M674 148h8L712 332H644z" fill="url(#hgCone)" opacity="0.55"/>
+              <path d="M862 148h8L900 332H832z" fill="url(#hgCone)" opacity="0.55"/>
+              <path d="M353 207h8L387 332H327z" fill="url(#hgCone)" opacity="0.8"/>
+              <path d="M517 207h8L551 332H491z" fill="url(#hgCone)" opacity="0.8"/>
+              <path d="M679 207h8L713 332H653z" fill="url(#hgCone)" opacity="0.8"/>
+              <path d="M841 207h8L875 332H815z" fill="url(#hgCone)" opacity="0.8"/>
+              <path d="M282 396h8L338 615H234z" fill="url(#hgCone)" opacity="0.75"/>
+              <path d="M454 396h8L510 615H406z" fill="url(#hgCone)" opacity="0.75"/>
+              <path d="M624 396h8L680 615H576z" fill="url(#hgCone)" opacity="0.75"/>
+              <path d="M795 396h8L851 615H747z" fill="url(#hgCone)" opacity="0.75"/>
+              <path d="M338 424h8L382 600H302z" fill="url(#hgCone)" opacity="0.8"/>
+              <path d="M632 424h8L676 600H596z" fill="url(#hgCone)" opacity="0.8"/>
+              <path d="M459 453h4L477 600H445z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M531 453h4L549 600H517z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M485 469h4L503 600H471z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M451 482h4L469 600H437z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M507 482h4L525 600H493z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M564 482h4L582 600H550z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M485 492h4L503 600H471z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M563 492h4L581 600H549z" fill="url(#hgCone)" opacity="0.35"/>
+              <path d="M1089 546h12L1121 640H1069z" fill="url(#hgCone)" opacity="0.7"/>
             </g>
-
-            <!-- Luz das luminárias da sala e do quarto -->
+            <!-- Luz batendo no piso do terraço e na parede -->
             <g class="ln scr">
-              <ellipse cx="592" cy="520" rx="70" ry="60" fill="url(#hgHalo)" filter="url(#hb10)"/>
-              <path d="M584 499h16l26 100h-68z" fill="url(#hgCone)" filter="url(#hb5)"/>
-              <ellipse cx="740" cy="530" rx="70" ry="48" fill="url(#hgHalo)" filter="url(#hb10)"/>
-              <path d="M726 515h28l46 50h-120z" fill="url(#hgCone)" filter="url(#hb5)"/>
-              <ellipse cx="414" cy="300" rx="34" ry="30" fill="url(#hgHalo)" filter="url(#hb5)"/>
-              <ellipse cx="578" cy="300" rx="34" ry="30" fill="url(#hgHalo)" filter="url(#hb5)"/>
-              <ellipse cx="817" cy="280" rx="34" ry="34" fill="url(#hgHalo)" filter="url(#hb5)"/>
+              <ellipse cx="286" cy="612" rx="70" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".8"/>
+              <ellipse cx="458" cy="612" rx="70" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".8"/>
+              <ellipse cx="628" cy="612" rx="70" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".8"/>
+              <ellipse cx="799" cy="612" rx="70" ry="12" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".8"/>
+              <ellipse cx="357" cy="328" rx="48" ry="9" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".7"/>
+              <ellipse cx="521" cy="328" rx="48" ry="9" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".7"/>
+              <ellipse cx="683" cy="328" rx="48" ry="9" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".7"/>
+              <ellipse cx="845" cy="328" rx="48" ry="9" fill="url(#hgPoolF)" filter="url(#hb8)" opacity=".7"/>
+              <ellipse cx="1095" cy="600" rx="40" ry="60" fill="url(#hgPoolF)" filter="url(#hb16)" opacity=".7"/>
             </g>
-
-            <!-- Fitas de LED -->
+            <!-- Reflexo da casa iluminada na piscina -->
             <g class="ln scr">
-              <rect x="226" y="219" width="676" height="10" fill="#ffc985" filter="url(#hb5)"/>
-              <rect x="233" y="427" width="633" height="10" fill="#ffc985" filter="url(#hb5)"/>
-              <rect x="80" y="372" width="890" height="16" fill="#ffb867" filter="url(#hb10)" opacity=".55"/>
-              <path d="M0 640H960" stroke="#7fe0ff" stroke-width="8" filter="url(#hb10)" opacity=".8"/>
+              <rect x="300" y="645" width="535" height="150" fill="url(#hgRefl)" filter="url(#hb16)" opacity=".5"/>
+              <rect x="350" y="760" width="270" height="70" fill="url(#hgRefl)" filter="url(#hb16)" opacity=".3"/>
             </g>
+            <!-- As próprias lâmpadas acesas -->
             <g class="ln">
-              <rect x="226" y="222.5" width="676" height="1.6" fill="#fff4dc"/>
-              <rect x="233" y="430.5" width="633" height="1.6" fill="#fff4dc"/>
-              <rect x="80" y="378" width="890" height="1.2" fill="#ffe7bf" opacity=".8"/>
-            </g>
-
-            <!-- Piscina: luzes subaquáticas e reflexos da casa -->
-            <g class="ln scr">
-              <ellipse cx="230" cy="690" rx="170" ry="38" fill="url(#hgPool)" filter="url(#hb22)" opacity=".7"/>
-              <ellipse cx="560" cy="692" rx="180" ry="40" fill="url(#hgPool)" filter="url(#hb22)" opacity=".7"/>
-              <ellipse cx="880" cy="690" rx="160" ry="36" fill="url(#hgPool)" filter="url(#hb22)" opacity=".7"/>
-              <rect x="300" y="645" width="535" height="150" fill="url(#hgRefl)" filter="url(#hb22)" opacity=".55"/>
-              <rect x="350" y="760" width="270" height="70" fill="url(#hgRefl)" filter="url(#hb22)" opacity=".35"/>
-            </g>
-
-            <!-- Pontos de luz (lâmpadas acesas) -->
-            <g class="ln">
-              <g fill="url(#hgCore)">
-                <circle cx="490" cy="140" r="7"/><circle cx="679" cy="140" r="7"/><circle cx="863" cy="140" r="7"/>
-                <circle cx="297" cy="196" r="9"/><circle cx="499" cy="196" r="9"/><circle cx="683" cy="196" r="9"/><circle cx="844" cy="196" r="9"/>
-                <circle cx="289" cy="402" r="9"/><circle cx="499" cy="402" r="9"/><circle cx="674" cy="402" r="9"/><circle cx="849" cy="402" r="9"/>
-                <circle cx="470" cy="440" r="6"/><circle cx="540" cy="440" r="6"/><circle cx="610" cy="440" r="6"/>
-                <circle cx="1097" cy="531" r="8"/><circle cx="945" cy="452" r="6"/>
-              </g>
-              <path d="M583 497q9-7 18 0z" fill="#fff1d2"/><path d="M724 513q16-12 32 0z" fill="#fff1d2"/>
-              <path d="M410 296h8l3 9h-14z" fill="#ffeac4"/><path d="M574 296h8l3 9h-14z" fill="#ffeac4"/><path d="M808 270h18l-3 12h-12z" fill="#ffeac4"/>
+              <circle cx="305" cy="144" r="9" fill="url(#hgCore)"/>
+              <circle cx="497" cy="144" r="9" fill="url(#hgCore)"/>
+              <circle cx="678" cy="144" r="9" fill="url(#hgCore)"/>
+              <circle cx="866" cy="144" r="9" fill="url(#hgCore)"/>
+              <circle cx="357" cy="203" r="8" fill="url(#hgCore)"/>
+              <circle cx="521" cy="203" r="8" fill="url(#hgCore)"/>
+              <circle cx="683" cy="203" r="8" fill="url(#hgCore)"/>
+              <circle cx="845" cy="203" r="8" fill="url(#hgCore)"/>
+              <circle cx="286" cy="392" r="8" fill="url(#hgCore)"/>
+              <circle cx="458" cy="392" r="8" fill="url(#hgCore)"/>
+              <circle cx="628" cy="392" r="8" fill="url(#hgCore)"/>
+              <circle cx="799" cy="392" r="8" fill="url(#hgCore)"/>
+              <circle cx="342" cy="420" r="7" fill="url(#hgCore)"/>
+              <circle cx="636" cy="420" r="7" fill="url(#hgCore)"/>
+              <circle cx="461" cy="450" r="4" fill="url(#hgCore)"/>
+              <circle cx="517" cy="450" r="4" fill="url(#hgCore)"/>
+              <circle cx="533" cy="450" r="4" fill="url(#hgCore)"/>
+              <circle cx="473" cy="466" r="4" fill="url(#hgCore)"/>
+              <circle cx="487" cy="466" r="4" fill="url(#hgCore)"/>
+              <circle cx="502" cy="466" r="4" fill="url(#hgCore)"/>
+              <circle cx="453" cy="479" r="4" fill="url(#hgCore)"/>
+              <circle cx="466" cy="479" r="4" fill="url(#hgCore)"/>
+              <circle cx="509" cy="479" r="4" fill="url(#hgCore)"/>
+              <circle cx="553" cy="479" r="4" fill="url(#hgCore)"/>
+              <circle cx="566" cy="479" r="4" fill="url(#hgCore)"/>
+              <circle cx="475" cy="489" r="4" fill="url(#hgCore)"/>
+              <circle cx="487" cy="489" r="4" fill="url(#hgCore)"/>
+              <circle cx="526" cy="489" r="4" fill="url(#hgCore)"/>
+              <circle cx="565" cy="489" r="4" fill="url(#hgCore)"/>
+              <circle cx="577" cy="489" r="4" fill="url(#hgCore)"/>
+              <rect x="1087" y="538" width="16" height="8" rx="1" fill="#ffe2ad"/>
+              <rect x="1083" y="534" width="24" height="16" rx="3" fill="url(#hgCore)" filter="url(#hb3)"/>
             </g>
           </svg>
         </div>
