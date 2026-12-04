@@ -1,0 +1,57 @@
+{
+  "title": "Residência Contemporânea",
+  "category": "Residencial",
+  "status": "Concluída",
+  "location": "Mirabela-MG",
+  "area": 176,
+  "short_description": "Residência térrea de 176 m² com fachada contemporânea em porcelanato efeito corten, garagem coberta e jardim integrado ao acesso.",
+  "description": "Execução de residência unifamiliar térrea de 176 m², com fachada frontal em porcelanato de grande formato efeito corten, marquise com iluminação embutida, arandelas decorativas, portão social e portão de garagem com frisos horizontais. No interior do lote, a casa recebeu platibanda, coluna revestida em pedra de tom amadeirado ladeada por esquadrias verticais em vidro, porta pivotante em madeira, garagem coberta e paisagismo com caminho em pisos intertravados sobre gramado.",
+  "full_description": "O projeto combina uma fachada de muro marcante com uma residência de linhas retas e volumes bem definidos.\n\nNa frente do lote, o muro foi revestido com porcelanato de grande formato com acabamento efeito corten, que contrasta com os trechos em pintura cinza e com o muro lateral em tijolinho branco. Uma marquise em balanço percorre toda a fachada e recebe iluminação embutida; junto às três arandelas decorativas, ela cria fachos de luz sobre o revestimento à noite. O portão social e o portão basculante da garagem seguem a mesma linguagem, com painéis lisos e frisos horizontais, e a calçada recebeu piso intertravado e jardineira com espécies ornamentais.\n\nDentro do lote, a residência térrea tem platibanda e beiral contínuo sobre a entrada e a garagem coberta. O acesso principal é marcado por uma coluna revestida em pedra de tom amadeirado, ladeada por esquadrias verticais em vidro, e por uma porta pivotante em madeira. O jardim frontal foi organizado com caminho em placas de piso intertravado sobre gramado, arbustos topiados e palmeiras, que acompanham o pátio de manobra até a garagem.",
+  "services_done": "Execução da residência térrea • Fachada em porcelanato efeito corten • Marquise com iluminação embutida e arandelas • Portão social e portão de garagem • Coluna em pedra e esquadrias em vidro • Porta pivotante em madeira • Garagem coberta • Piso intertravado e paisagismo",
+  "image": "/assets/uploads/residencia-contemporanea-fachada-noite-frontal.jpg",
+  "gallery": [
+    {
+      "image": "/assets/uploads/residencia-contemporanea-fachada-noite-frontal.jpg",
+      "caption": "Fachada frontal à noite, com iluminação na marquise e arandelas sobre o revestimento efeito corten"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-fachada-dia-frontal.jpg",
+      "caption": "Fachada frontal durante o dia"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-fachada-dia-perspectiva.jpg",
+      "caption": "Vista em perspectiva do portão social e do revestimento efeito corten"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-fachada-noite-perspectiva.jpg",
+      "caption": "A mesma vista à noite, com os fachos de luz das arandelas"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-portao-garagem-dia.jpg",
+      "caption": "Portão de garagem com frisos horizontais e moldura em destaque"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-portao-garagem-noite.jpg",
+      "caption": "Portão de garagem e marquise iluminada à noite"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-residencia-acesso-jardim.jpg",
+      "caption": "Residência com garagem coberta e jardim frontal"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-residencia-garagem-coberta.jpg",
+      "caption": "Garagem coberta e caminho em piso intertravado"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-residencia-entrada-principal.jpg",
+      "caption": "Entrada principal com coluna em pedra amadeirada e porta pivotante em madeira"
+    },
+    {
+      "image": "/assets/uploads/residencia-contemporanea-jardim-lateral.jpg",
+      "caption": "Jardim lateral com caminho em placas sobre o gramado"
+    }
+  ],
+  "published": true,
+  "featured": true,
+  "order": 10
+}
