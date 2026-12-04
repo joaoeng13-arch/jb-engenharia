@@ -38,6 +38,7 @@
     .hx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     .hx-svg .ln{opacity:var(--night)}
     .hx-svg .scr{mix-blend-mode:screen}
+    .hx-svg .dy{opacity:calc(1 - var(--night))}
     .hx-fur{filter:brightness(calc(1 - var(--night)*.6)) blur(.3px)}
     .hx-fade{position:absolute;z-index:3;left:0;right:0;bottom:0;height:46%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,8,14,.74))}
     .hx-ui{position:absolute;z-index:4;inset:0;pointer-events:none}
@@ -184,6 +185,7 @@
               <linearGradient id="hgRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
               <linearGradient id="hgSheer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4eee4" stop-opacity=".75"/><stop offset=".25" stop-color="#ddd3c4" stop-opacity=".55"/><stop offset=".5" stop-color="#f6f1e8" stop-opacity=".8"/><stop offset=".75" stop-color="#d9cfbf" stop-opacity=".55"/><stop offset="1" stop-color="#f4eee4" stop-opacity=".75"/></linearGradient>
               <linearGradient id="hgSofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a59b8f"/><stop offset="1" stop-color="#6f675e"/></linearGradient>
+              <linearGradient id="hgGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#cfe6ff" stop-opacity=".08"/><stop offset=".55" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#9cc4ea" stop-opacity=".05"/></linearGradient>
               <linearGradient id="hgWoodF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3e2a1d"/></linearGradient>
             </defs>
 
@@ -252,6 +254,13 @@
 
           </svg>
           <svg class="hx-svg" viewBox="0 0 1400 933" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <!-- Reflexo dos vidros durante o dia -->
+            <g class="dy">
+              <rect x="352" y="240" width="268" height="91" fill="url(#hgGlass)"/>
+              <rect x="702" y="240" width="150" height="91" fill="url(#hgGlass)"/>
+              <rect x="303" y="437" width="124" height="163" fill="url(#hgGlass)"/>
+              <rect x="653" y="437" width="178" height="163" fill="url(#hgGlass)"/>
+            </g>
             <!-- Madeira do forro aquecida pelas lâmpadas -->
             <g class="ln scr">
               <rect x="224" y="117" width="680" height="108" fill="url(#hgWood)" filter="url(#hb5)" opacity=".7"/>
@@ -301,9 +310,9 @@
 
             <!-- Piscina: luzes subaquáticas e reflexos da casa -->
             <g class="ln scr">
-              <ellipse cx="230" cy="700" rx="150" ry="60" fill="url(#hgPool)" filter="url(#hb10)"/>
-              <ellipse cx="560" cy="705" rx="160" ry="62" fill="url(#hgPool)" filter="url(#hb10)"/>
-              <ellipse cx="880" cy="700" rx="140" ry="55" fill="url(#hgPool)" filter="url(#hb10)"/>
+              <ellipse cx="230" cy="690" rx="170" ry="38" fill="url(#hgPool)" filter="url(#hb22)" opacity=".7"/>
+              <ellipse cx="560" cy="692" rx="180" ry="40" fill="url(#hgPool)" filter="url(#hb22)" opacity=".7"/>
+              <ellipse cx="880" cy="690" rx="160" ry="36" fill="url(#hgPool)" filter="url(#hb22)" opacity=".7"/>
               <rect x="300" y="645" width="535" height="150" fill="url(#hgRefl)" filter="url(#hb22)" opacity=".55"/>
               <rect x="350" y="760" width="270" height="70" fill="url(#hgRefl)" filter="url(#hb22)" opacity=".35"/>
             </g>
