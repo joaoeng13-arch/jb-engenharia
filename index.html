@@ -46,15 +46,6 @@
     .hx-pill:hover,.hx-pill:focus-visible{background:rgba(255,255,255,.28);transform:translateY(-1px)}
     .hx-pill b{font-size:10px;font-weight:650;opacity:.7;letter-spacing:.04em}
     .hx-pill small{font-size:11px;font-weight:500;opacity:.75}
-    .hx-card{position:absolute;left:max(24px,calc((100% - 1250px)/2));bottom:34px;width:min(350px,40%);padding:18px 18px 15px;border-radius:18px;background:rgba(12,14,19,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 22px 55px rgba(0,0,0,.35)}
-    .hx-card-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:720;letter-spacing:.18em;text-transform:uppercase;color:#d2d2d2}
-    .hx-card-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(35,192,103,.2)}
-    .hx-card h2{margin:9px 0 3px;font-size:23px;line-height:1.15;letter-spacing:-.035em;font-weight:680}
-    .hx-card p{margin:0;font-size:13px;color:#c9c9c9;line-height:1.5}
-    .hx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-    .hx-chips>*{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);font-size:11.5px;font-weight:600;color:#eee}
-    .hx-chips .hero-stat span{display:none}
-    .hx-card-foot{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#bdbdbd}
     .hx-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:680;color:#fff;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
     .hx-link:hover .arrow-mark{transform:translate(2px,-2px)}
     .hx-copy{position:absolute;right:max(24px,calc((100% - 1250px)/2));bottom:36px;width:min(440px,42%);text-align:right}
@@ -107,15 +98,14 @@
       .hx-stage{min-height:0}
       .hx-fade{height:34%;background:linear-gradient(180deg,transparent,#070a10)}
       .hx-ui{position:static;display:flex;flex-direction:column;gap:18px;padding:6px 18px 40px}
-      .hx-pills,.hx-card,.hx-copy{position:static;width:auto;max-width:none}
+      .hx-pills,.hx-copy{position:static;width:auto;max-width:none}
       .hx-pills{order:-1;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
       .hx-pill{flex:0 0 auto;background:rgba(255,255,255,.1)}
       .hx-copy{text-align:left;order:-1}
       .hx-title{font-size:1.6rem}
       .hx-ctas{justify-content:flex-start}
       .hx-ctas .btn{flex:1 1 auto}
-      .hx-card{background:rgba(255,255,255,.06)}
-    }
+      }
     .hx-word,.hx-word *,.hx-stage,.hx-scene{transition-property:none!important}
     @media(prefers-reduced-motion:reduce){.hx{animation-duration:22s!important}}
   </style>
@@ -123,30 +113,30 @@
 <body>
   <!-- SVGs originais de interface: sprite carregado junto do HTML, sem fontes ou bibliotecas externas. -->
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
-    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
-    <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
     <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
-    <symbol id="ic-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></symbol>
-    <symbol id="ic-blueprint" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h9v12M12 9h9M7 3v6m9 0v6m-4 0h9"/></symbol>
-    <symbol id="ic-hardhat" viewBox="0 0 24 24"><path d="M4 17v-3a8 8 0 0 1 5-7.4V5a3 3 0 0 1 6 0v1.6A8 8 0 0 1 20 14v3M2 17h20v3H2zM12 6v8"/></symbol>
-    <symbol id="ic-road" viewBox="0 0 24 24"><path d="m8 3-5 18m13-18 5 18M12 3v4m0 5v4m0 4v1M4 21h16"/></symbol>
-    <symbol id="ic-tools" viewBox="0 0 24 24"><path d="m14 7 3 3m-2-6a5 5 0 0 0-5 6L3 17a2 2 0 0 0 3 3l7-7a5 5 0 0 0 6-5l-4 1-3-3 1-4Z"/></symbol>
-    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.2 8.2-8 10-4.8-1.8-8-5-8-10V6l8-4Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-    <symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="17" rx="2"/><path d="M9 5h6V2H9v3Zm0 7h6m-6 4h4"/></symbol>
-    <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
-    <symbol id="ic-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
-    <symbol id="ic-measure" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v4m4-4v6m4-6v4m4-4v6"/></symbol>
-    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
-    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 3h3l1.6 5-2.4 1.8c1.2 2.5 3 4.3 5.5 5.5L16.5 13l4.5 1.5V18c0 1.7-1.2 3-3 3-8.3 0-15-6.7-15-15 0-1.8 1.3-3 3-3Z"/></symbol>
-    <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
-    <symbol id="ic-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="ic-whatsapp" viewBox="0 0 24 24"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.2 7.2L3 20l1.5-4.7A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.6 8.2c-.3-.3-.5-.3-.8-.3-.4 0-.9.5-1 1-.2.6 0 1.5.8 2.7 1.2 1.9 3 3.4 5.1 4.3.7.3 1.3.3 1.8 0 .4-.2 1-.9 1-1.3-.1-.3-1.8-1.3-2-1.3-.2 0-.5.6-1 .8-.4.1-1.8-.9-2.5-1.7-.5-.6-1.1-1.7-.9-2 .1-.3.8-.6.9-1 0-.3-1.1-1.9-1.4-2.2Z"/></symbol>
-    <symbol id="ic-quote" viewBox="0 0 24 24"><path d="M10 11H4v8h6v-8Zm10 0h-6v8h6v-8ZM4 11c0-4.1 1.8-6.4 6-7m4 7c0-4.1 1.8-6.4 6-7"/></symbol>
-    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></symbol>
-    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1h3.5v-6h4v6h3.5a1 1 0 0 0 1-1V9"/></symbol>
+    <symbol id="ic-blueprint" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 13h5.5M13 13h7.5M12 3.5V9M12 13v7.5"/><path d="M9 13v-2.5"/></symbol>
+    <symbol id="ic-hardhat" viewBox="0 0 24 24"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M10 9.3V5.5h4v3.8"/><path d="M2.5 16h19v2.2a1.3 1.3 0 0 1-1.3 1.3H3.8a1.3 1.3 0 0 1-1.3-1.3z"/></symbol>
+    <symbol id="ic-road" viewBox="0 0 24 24"><path d="M8.5 3.5 4.5 20.5M15.5 3.5l4 17"/><path d="M12 4.5v2M12 10.5v3M12 17.5v3"/></symbol>
+    <symbol id="ic-tools" viewBox="0 0 24 24"><path d="M14.5 4.2a4.6 4.6 0 0 0-3.9 6.1l-6.4 6.4a2 2 0 0 0 2.9 2.9l6.4-6.4a4.6 4.6 0 0 0 6.1-3.9l-2.8 2.1-2.6-.6-.6-2.6z"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+    <symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 11.5h6M9 15.5h4"/></symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="ic-location" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="ic-measure" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10.5 8v4.5M14.5 8v3M18.5 8v4.5"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.8-2.5h6.4L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.3l1.7 4.4-2.3 1.5a11.5 11.5 0 0 0 6.7 6.7l1.5-2.3 4.4 1.7v3.3a1.7 1.7 0 0 1-1.8 1.7C10.6 20.1 3.9 13.4 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="ic-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.1A8.6 8.6 0 1 1 8.2 19.4z"/><path d="M9.2 8.3c.3-.5 1-.5 1.3.1l.7 1.5c.1.3.1.6-.2.8l-.6.6a6 6 0 0 0 2.6 2.6l.6-.6c.2-.3.5-.3.8-.2l1.5.7c.6.3.6 1 .1 1.3-.8.6-1.9.8-3 .4a8.3 8.3 0 0 1-4.3-4.3c-.4-1.1-.2-2.2.5-2.9z"/></symbol>
+    <symbol id="ic-quote" viewBox="0 0 24 24"><path d="M10 6.5C7 7.4 5 9.6 5 13v4.5h5V13H7.4c.2-1.9 1.2-3.1 3.1-3.8z"/><path d="M19 6.5c-3 .9-5 3.1-5 6.5v4.5h5V13h-2.6c.2-1.9 1.2-3.1 3.1-3.8z"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12 3.5 3 8l9 4.5L21 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
 
   <header class="site-header" id="topo">
@@ -179,14 +169,6 @@
       </div>
       <div class="hx-ui">
         <nav class="hx-pills" id="hx-pills" aria-label="Categorias de obras"></nav>
-        <aside class="hx-card" id="hx-card" aria-label="Destaque">
-          <span class="hx-card-label" id="hx-card-label">JB Engenharia</span>
-          <h2 id="hx-card-title">Do projeto à entrega.</h2>
-          <p id="hero-note">Engenharia, planejamento e execução em cada detalhe.</p>
-          <div class="hx-chips" id="hero-stats"><div class="hero-stat"><b>Desde 2013</b><span>Experiência técnica</span></div><div class="hero-stat"><b>Mirabela / MG</b><span>Nosso ponto de partida</span></div><div class="hero-stat"><b>Atuação nacional</b><span>Vivência em vários estados</span></div></div>
-          <div class="hx-chips" id="hx-card-chips" hidden></div>
-          <div class="hx-card-foot"><span id="hx-card-foot-text">Eng. responsável</span><a class="hx-link js-whatsapp" id="hx-card-wa" data-message="engineer" href="https://wa.me/5538998630522" target="_blank" rel="noopener noreferrer">Falar com o engenheiro<svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></a><button type="button" class="hx-link" id="hx-card-open" hidden>Ver obra<svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></button></div>
-        </aside>
         <div class="hx-copy">
           <span class="hx-eyebrow" id="hero-eyebrow">ENGENHARIA COM PROPÓSITO</span>
           <p class="hx-title" id="hero-title">Construindo o sonho <span class="muted-hero">da casa própria.</span></p>
@@ -244,7 +226,7 @@
       text('brand-extra','CONSTRUÇÃO LTDA');text('hero-eyebrow',h.eyebrow);const t=$('hero-title');clear(t);t.append(document.createTextNode((h.title||'').trim()+' '));const muted=document.createElement('span');muted.className='muted-hero';muted.textContent=h.title_highlight||'';t.append(muted);
       text('hero-subtitle',h.subtitle);text('hero-note',h.hero_note);text('hero-primary',h.primary_button||'Conheça nossas obras');$('hero-primary').append(icon('arrow','sm'));$('hero-secondary').querySelector('span').textContent=h.secondary_button||'Solicitar orçamento';
       const hero=safePath(h.hero_image);if(hero&&$('hero-media'))$('hero-media').style.backgroundImage=`url(${JSON.stringify(hero)})`;
-      const stats=$('hero-stats');if(Array.isArray(h.stats)){clear(stats);h.stats.forEach(item=>{const d=document.createElement('div');d.className='hero-stat';const b=document.createElement('b');b.textContent=item.value||'';const sp=document.createElement('span');sp.textContent=item.label||'';d.append(b,sp);stats.append(d)})}
+      const stats=$('hero-stats');if(stats&&Array.isArray(h.stats)){clear(stats);h.stats.forEach(item=>{const d=document.createElement('div');d.className='hero-stat';const b=document.createElement('b');b.textContent=item.value||'';const sp=document.createElement('span');sp.textContent=item.label||'';d.append(b,sp);stats.append(d)})}
       text('about-title',e.about_title);text('about-p1',e.about_intro);text('about-p2',e.about_text);text('about-since',e.since);text('services-title',h.services_title);text('services-intro',h.services_intro);text('works-title',h.works_title);text('works-intro',h.works_intro);text('strength-title',h.strength_title);text('strength-intro',h.strength_intro);text('contact-title',h.contact_title);text('contact-description',h.contact_description);
       const photo=safePath(e.about_image);if(photo)$('about-photo').style.backgroundImage=`linear-gradient(0deg,#0007,#0000 45%),url(${JSON.stringify(photo)})`;
       const values=$('about-values');clear(values);(e.values||[]).forEach(v=>{const pill=document.createElement('span');pill.className='pill';pill.append(icon('check'));pill.append(document.createTextNode(String(typeof v==='string'?v:(v.value||v.title||''))));values.append(pill)});
@@ -292,11 +274,6 @@
       const all=state.works.filter(w=>w.published!==false&&w.visible!==false);const counts={};all.forEach(w=>{if(w.category)counts[w.category]=(counts[w.category]||0)+1});
       let cats=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3);const real=cats.length>0;if(!real)cats=[['Residencial',0],['Reformas',0],['Infraestrutura',0]];
       cats.forEach(([cat,n],i)=>{const a=document.createElement('a');a.className='hx-pill';a.href=real?'#obras':'#servicos';const b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0');a.append(b,document.createTextNode(cat));if(real){const s=document.createElement('small');s.textContent=n+(n===1?' obra':' obras');a.append(s);a.addEventListener('click',e=>{e.preventDefault();goToCategory(cat)})}pills.append(a)});
-      const pick=[...all].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||Number(a.order??999)-Number(b.order??999))[0];
-      const chips=$('hx-card-chips'),open=$('hx-card-open');
-      if(pick){text('hx-card-label',pick.featured?'Obra em destaque':'Obra recente');text('hx-card-title',pick.title||'');text('hero-note',pick.location||cut(pick.short_description||pick.description,90));clear(chips);[pick.category,pick.area?String(pick.area).replace(/\s*m²?$/i,'')+' m²':'',pick.status].filter(Boolean).forEach(v=>{const c=document.createElement('span');c.textContent=v;chips.append(c)});
-        chips.hidden=false;$('hero-stats').hidden=true;$('hx-card-wa').hidden=true;open.hidden=false;text('hx-card-foot-text',pick.end_date?'Entrega '+dateBR(pick.end_date):'Portfólio JB');open.onclick=()=>openWork(pick,open)}
-      else{chips.hidden=true;$('hero-stats').hidden=false;$('hx-card-wa').hidden=false;open.hidden=true}
       heroLayout();}
     (function heroInit(){const header=document.querySelector('.site-header');const onScroll=()=>header&&header.classList.toggle('is-top',window.scrollY<40);onScroll();window.addEventListener('scroll',onScroll,{passive:true});
       let t;window.addEventListener('resize',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(heroLayout)});heroLayout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(heroLayout);window.addEventListener('load',heroLayout);
