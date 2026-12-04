@@ -19,8 +19,53 @@
     * ,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}body.modal-open{overflow:hidden}button,input,textarea{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}img{display:block;max-width:100%}svg{display:inline-block;flex-shrink:0}a:focus-visible,button:focus-visible{outline:3px solid #9d9d9d;outline-offset:4px}::selection{background:#272727;color:#fff}.container{width:min(100% - 48px,1250px);margin-inline:auto}.section{padding:112px 0}.section-label{font-size:12px;letter-spacing:.21em;text-transform:uppercase;font-weight:800;display:inline-flex;align-items:center;gap:12px;color:#5e5e5e}.section-label::before{content:"";width:25px;height:1px;background:currentColor}.section-title{font-size:clamp(2.25rem,4.55vw,4.1rem);letter-spacing:-.065em;line-height:1.12;margin:18px 0 24px;font-weight:730}.intro{color:var(--sub);font-size:1.06rem;max-width:670px;line-height:1.85}.icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}.icon.sm{width:16px;height:16px}.icon.lg{width:27px;height:27px}.btn{min-height:50px;padding:13px 21px;display:inline-flex;align-items:center;justify-content:center;gap:11px;border-radius:5px;font-size:13px;font-weight:750;line-height:1.4;letter-spacing:.01em;border:1px solid transparent;transition:transform .25s,background-color .25s,border-color .25s,box-shadow .25s;white-space:normal;text-align:center}.btn:hover{transform:translateY(-3px)}.btn-light{background:#fff;color:#101010}.btn-light:hover{background:#e9e9e9}.btn-dark{background:#111;color:#fff}.btn-dark:hover{background:#393939;box-shadow:0 12px 30px #0002}.btn-outline-light{border-color:#8b8b8b;background:#fff0;color:#fff}.btn-outline-light:hover{background:#ffffff1c;border-color:#fff}.btn-outline-dark{background:#fff;border-color:#dedede;color:#131313}.btn-outline-dark:hover{background:#f2f2f2}.arrow-mark{transition:transform .2s}.btn:hover .arrow-mark{transform:translate(3px,-3px)}
     /* NAV */
     .site-header{position:fixed;z-index:200;inset:0 0 auto;background:rgba(8,8,8,.96);border-bottom:1px solid #ffffff22;backdrop-filter:blur(16px)}.nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-logo{width:202px;height:70px;object-fit:contain;object-position:left center}.brand-extra{color:#b2b2b2;border-left:1px solid #555;padding-left:14px;font-size:9px;letter-spacing:.19em;font-weight:750;line-height:1.45;max-width:105px}.nav-items{display:flex;align-items:center;gap:27px}.nav-items a{font-size:13px;font-weight:670;color:#d4d4d4;transition:color .2s}.nav-items a:hover,.nav-items a:focus-visible{color:#fff}.nav-actions{display:flex;align-items:center;gap:14px}.nav-cta{padding:11px 16px;min-height:43px;font-size:12px}.mobile-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff44;color:#fff;background:transparent;border-radius:5px}
-    /* HERO */
-    .hero{min-height:820px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#101010;color:#fff;padding:130px 0 90px;margin-top:88px}.hero-media,.hero-shade{position:absolute;inset:0;z-index:-2}.hero-media{background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2200&q=85') center 53% / cover;background-color:#292929;transform:scale(1.015)}.hero-shade{z-index:-1;background:linear-gradient(90deg,#080808fa 0%,#090909e6 43%,#1010108f 72%,#1010104f 100%),linear-gradient(0deg,#050505cc,transparent 65%)}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 255px;align-items:end;gap:60px}.hero .section-label{color:#d5d5d5}.hero h1{max-width:850px;font-size:clamp(3.3rem,7vw,6.8rem);line-height:1.035;letter-spacing:-.072em;font-weight:710;margin:29px 0 25px}.hero h1 .muted-hero{color:#b9b9b9}.hero-text{color:#d0d0d0;font-size:1.08rem;line-height:1.85;max-width:610px;margin:0 0 34px}.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}.hero-note{border:1px solid #ffffff4b;background:#151515aa;backdrop-filter:blur(10px);padding:24px 23px;border-radius:8px;max-width:255px;box-shadow:0 15px 50px #0004}.hero-note .icon{color:#efefef}.hero-note strong{display:block;font-size:23px;letter-spacing:-.05em;line-height:1.2;margin:13px 0 8px}.hero-note span{font-size:12px;color:#c6c6c6}.hero-strip{border-top:1px solid #ffffff4a;margin-top:72px;padding-top:22px;display:flex;gap:35px;flex-wrap:wrap;max-width:805px}.hero-stat{min-width:145px}.hero-stat b{display:block;font-size:15px;font-weight:760}.hero-stat span{color:#aeaeae;font-size:12px}.side-vertical{position:absolute;right:25px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:10px;letter-spacing:.25em;color:#dededeaa;text-transform:uppercase}
+    /* HERO — estilo "Altura": nome gigante atrás da casa + ciclo dia/noite (v4.1) */
+    @property --night{syntax:'<number>';inherits:true;initial-value:0}
+    .hx{--night:0;--hx-photo:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=80');position:relative;isolation:isolate;background:#070a10;color:#fff;animation:hx-ciclo 22s ease-in-out infinite alternate}
+    @keyframes hx-ciclo{0%,16%{--night:1}84%,100%{--night:0}}
+    .hx-stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+    .hx-sky,.hx-sky-night{position:absolute;inset:0;z-index:0}
+    .hx-sky{background:linear-gradient(180deg,#1452a6 0%,#2f78cc 42%,#7fb3e6 100%)}
+    .hx-sky-night{opacity:var(--night);background:radial-gradient(90% 55% at 60% 100%,#3a4664 0%,transparent 70%),linear-gradient(180deg,#04070d 0%,#0b1528 45%,#22314f 100%)}
+    .hx-sky-night::after{content:"";position:absolute;inset:0 0 45%;opacity:.8;background-image:radial-gradient(1.2px 1.2px at 8% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 17% 48%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 29% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 41% 36%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 56% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 41%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 74% 19%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 31%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 93% 7%,#fff 50%,transparent 51%)}
+    .hx-word{position:absolute;z-index:1;left:0;right:0;top:110px;margin:0;text-align:center;font-size:13vw;font-weight:720;line-height:.9;letter-spacing:-.055em;color:#f5f5f2;white-space:nowrap;user-select:none;pointer-events:none;text-shadow:0 10px 60px rgba(0,0,0,.12)}
+    .hx-word.is-stacked .hx-w{display:block;width:fit-content;margin-inline:auto}
+    .hx-base{display:inline-block;width:0;height:0}
+    .hx-scene{position:absolute;z-index:2;left:var(--scene-x,-2vw);top:var(--scene-y,34vh);width:var(--scene-w,106vw);aspect-ratio:1400/933;-webkit-mask:url('/assets/hero-mascara.png') center/100% 100% no-repeat;mask:url('/assets/hero-mascara.png') center/100% 100% no-repeat;pointer-events:none}
+    .hx-photo,.hx-tint{position:absolute;inset:0}
+    .hx-photo{background:var(--hx-photo) center/100% 100% no-repeat #8d97a3;filter:brightness(calc(1 - var(--night)*.52)) saturate(calc(1 - var(--night)*.25)) contrast(calc(1 + var(--night)*.1))}
+    .hx-tint{background:#1c2a52;mix-blend-mode:multiply;opacity:calc(var(--night)*.5)}
+    .hx-glow{position:absolute;opacity:var(--night);mix-blend-mode:screen;filter:blur(7px);background:radial-gradient(closest-side,rgba(255,200,128,.95),rgba(255,166,82,.4) 70%,transparent)}
+    .hx-glow.is-soffit{background:linear-gradient(180deg,rgba(255,186,110,.85),rgba(255,160,80,.15));filter:blur(4px)}
+    .hx-glow.is-pool{background:radial-gradient(closest-side,rgba(70,200,255,.75),rgba(40,140,255,.25) 70%,transparent);filter:blur(14px)}
+    .hx-fade{position:absolute;z-index:3;left:0;right:0;bottom:0;height:46%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,8,14,.74))}
+    .hx-ui{position:absolute;z-index:4;inset:0;pointer-events:none}
+    .hx-ui>*{pointer-events:auto}
+    .hx-pills{position:absolute;top:calc(var(--nav-h,88px) + 14px);right:max(24px,calc((100% - 1250px)/2));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
+    .hx-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:#fff;font-size:13px;font-weight:620;line-height:1.2;transition:background .2s,transform .2s}
+    .hx-pill:hover,.hx-pill:focus-visible{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+    .hx-pill b{font-size:10px;font-weight:650;opacity:.7;letter-spacing:.04em}
+    .hx-pill small{font-size:11px;font-weight:500;opacity:.75}
+    .hx-card{position:absolute;left:max(24px,calc((100% - 1250px)/2));bottom:34px;width:min(350px,40%);padding:18px 18px 15px;border-radius:18px;background:rgba(12,14,19,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 22px 55px rgba(0,0,0,.35)}
+    .hx-card-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:720;letter-spacing:.18em;text-transform:uppercase;color:#d2d2d2}
+    .hx-card-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(35,192,103,.2)}
+    .hx-card h2{margin:9px 0 3px;font-size:23px;line-height:1.15;letter-spacing:-.035em;font-weight:680}
+    .hx-card p{margin:0;font-size:13px;color:#c9c9c9;line-height:1.5}
+    .hx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+    .hx-chips>*{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);font-size:11.5px;font-weight:600;color:#eee}
+    .hx-chips .hero-stat span{display:none}
+    .hx-card-foot{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#bdbdbd}
+    .hx-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:680;color:#fff;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+    .hx-link:hover .arrow-mark{transform:translate(2px,-2px)}
+    .hx-copy{position:absolute;right:max(24px,calc((100% - 1250px)/2));bottom:36px;width:min(440px,42%);text-align:right}
+    .hx-eyebrow{font-size:11px;font-weight:720;letter-spacing:.2em;color:#dadada}
+    .hx-title{margin:10px 0;font-size:clamp(1.35rem,2.1vw,1.95rem);line-height:1.2;letter-spacing:-.03em;font-weight:660;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+    .hx-title .muted-hero{color:#d0d0d0}
+    .hx-sub{margin:0 0 18px;font-size:14px;line-height:1.65;color:#dedede;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+    .hx-ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    .hx-ctas .btn{border-radius:999px;min-height:46px;padding:11px 19px}
+    .btn-glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .btn-glass:hover{background:rgba(255,255,255,.24)}
     /* DETAILS / ABOUT */
     .section-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.outline-number{font-size:clamp(55px,11vw,150px);font-weight:800;line-height:1;color:#f1f1f1;letter-spacing:-.11em;user-select:none}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(45px,6vw,100px);align-items:center}.about-photo{position:relative;min-height:550px;border-radius:5px;background:linear-gradient(0deg,#0007,#0000 45%),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1300&q=85') center / cover;background-color:#a5a5a5;box-shadow:var(--shadow)}.about-photo:after{content:"";position:absolute;inset:auto -15px -15px auto;width:130px;height:135px;border-right:2px solid #222;border-bottom:2px solid #222;z-index:-1}.about-plaque{position:absolute;bottom:25px;left:25px;padding:20px 24px;background:#111;color:#fff;box-shadow:var(--shadow);border-radius:4px}.about-plaque strong{font-size:32px;line-height:1;display:block}.about-plaque span{font-size:11px;letter-spacing:.09em;text-transform:uppercase}.about-copy .intro{margin:0 0 16px}.about-copy p{color:#626262;line-height:1.85}.about-copy p strong{color:#242424}.pill-list{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}.pill{display:inline-flex;gap:9px;align-items:center;background:#f6f6f6;border:1px solid #eaeaea;border-radius:50px;padding:8px 13px;color:#292929;font-size:12px;font-weight:650}.pill .icon{width:15px;height:15px}.about-engineer-btn{margin-top:28px}
     /* SERVICES */
@@ -44,6 +89,34 @@
     @media(max-width:600px){.container{width:min(100% - 36px,1250px)}.section{padding:75px 0}.section-title{font-size:clamp(2.1rem,10.5vw,3rem)}.nav{gap:8px}.brand-logo{width:151px;height:59px}.brand-extra{display:none}.nav-cta{display:none}.hero{min-height:700px;padding:90px 0 48px}.hero h1{font-size:clamp(3rem,12vw,4.5rem);line-height:1.08}.hero-text{font-size:.98rem}.hero-ctas{flex-direction:column;align-items:stretch}.hero-strip{margin-top:42px;gap:15px 25px}.hero-stat{min-width:120px}.outline-number{font-size:65px}.about-photo{min-height:330px}.about-plaque{left:14px;bottom:14px;padding:14px 16px}.pill-list{gap:8px}.pill{font-size:11px}.service-grid,.works-grid,.quote-grid{grid-template-columns:1fr}.service-card{min-height:254px;padding:26px}.section-heading-flex{display:block}.portfolio-toolbar{margin-top:15px}.filters{gap:6px}.filter{font-size:11px;padding:9px 11px}.strength-grid{grid-template-columns:1fr 1fr}.strength-item{padding-right:15px}.strength-item:nth-child(even){padding-left:15px}.strength-item h3{font-size:15px}.strength-item p{font-size:12px}.contact-box{padding:38px 24px;gap:30px}.contact-buttons{flex-direction:column}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.footer-bottom{margin-top:38px}.float-wa{right:15px;bottom:15px;width:54px;height:54px}}
     @media(max-width:370px){.brand-logo{width:133px}.hero h1{font-size:2.65rem}.strength-grid{grid-template-columns:1fr}.strength-item,.strength-item:nth-child(even){padding:25px 0 0;border-left:0;border-top:1px solid #ffffff25}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    /* CABEÇALHO SOBRE O HERO + RESPONSIVO DO HERO (v4.1) */
+    .site-header{transition:background-color .35s,border-color .35s,backdrop-filter .35s}
+    .site-header.is-top{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .nav-cta{border-radius:999px}
+    @media(min-width:881px){
+      .nav{position:relative}
+      .site-header .nav-items{position:absolute;left:50%;transform:translateX(-50%);gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+      .site-header .nav-items a{padding:8px 16px;border-radius:999px;color:#f2f2f2;transition:background .2s,color .2s}
+      .site-header .nav-items a:hover{background:rgba(255,255,255,.14)}
+      .site-header .nav-items a[aria-current="true"]{background:#0c0c0c;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+    }
+    @media(max-width:1280px){.brand-extra{display:none}}
+    @media(min-width:881px) and (max-width:1060px){.site-header .nav-items a{padding:8px 11px;font-size:12px}.brand-logo{width:160px}}
+    @media(max-width:880px){.site-header.is-top.menu-open{background:rgba(8,8,8,.96)}}
+    @media(max-width:759px){
+      .hx-stage{min-height:0}
+      .hx-fade{height:34%;background:linear-gradient(180deg,transparent,#070a10)}
+      .hx-ui{position:static;display:flex;flex-direction:column;gap:18px;padding:6px 18px 40px}
+      .hx-pills,.hx-card,.hx-copy{position:static;width:auto;max-width:none}
+      .hx-pills{order:-1;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+      .hx-pill{flex:0 0 auto;background:rgba(255,255,255,.1)}
+      .hx-copy{text-align:left;order:-1}
+      .hx-title{font-size:1.6rem}
+      .hx-ctas{justify-content:flex-start}
+      .hx-ctas .btn{flex:1 1 auto}
+      .hx-card{background:rgba(255,255,255,.06)}
+    }
+    @media(prefers-reduced-motion:reduce){.hx{animation:none!important;--night:0}}
   </style>
 </head>
 <body>
@@ -86,8 +159,40 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-media" id="hero-media"></div><div class="hero-shade"></div><span class="side-vertical">JB ENGENHARIA · MIRABELA / MG</span>
-      <div class="container"><div class="hero-grid"><div><span class="section-label" id="hero-eyebrow">ENGENHARIA COM PROPÓSITO</span><h1 id="hero-title">Construindo o sonho <span class="muted-hero">da casa própria.</span></h1><p class="hero-text" id="hero-subtitle">Qualidade, compromisso técnico e confiança do projeto à entrega das chaves em Mirabela e região.</p><div class="hero-ctas"><a href="#obras" class="btn btn-light" id="hero-primary"><span>Conheça nossas obras</span><svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></a><a class="btn btn-outline-light js-whatsapp" data-message="quote" href="https://wa.me/5538998630522" target="_blank" rel="noopener noreferrer" id="hero-secondary"><svg class="icon sm"><use href="#ic-whatsapp"/></svg><span>Solicitar orçamento</span></a></div></div><div class="hero-note"><svg class="icon lg"><use href="#ic-clipboard"/></svg><strong>Do projeto à entrega.</strong><span id="hero-note">Engenharia, planejamento e execução em cada detalhe.</span></div></div><div class="hero-strip" id="hero-stats"><div class="hero-stat"><b>Desde 2013</b><span>Experiência técnica</span></div><div class="hero-stat"><b>Mirabela / MG</b><span>Nosso ponto de partida</span></div><div class="hero-stat"><b>Atuação nacional</b><span>Vivência em vários estados</span></div></div></div>
+    <section class="hx" id="inicio" aria-labelledby="hx-word">
+      <div class="hx-stage" id="hx-stage">
+        <div class="hx-sky" aria-hidden="true"></div>
+        <div class="hx-sky-night" aria-hidden="true"></div>
+        <h1 class="hx-word" id="hx-word" aria-label="JB Engenharia e Construção"><span class="hx-line"><span class="hx-w">JB</span> <span class="hx-w">Engenharia<i class="hx-base" aria-hidden="true"></i></span></span></h1>
+        <div class="hx-scene" aria-hidden="true">
+          <div class="hx-photo"></div>
+          <div class="hx-tint"></div>
+          <span class="hx-glow is-soffit" style="left:16%;top:12.5%;width:49%;height:10%"></span>
+          <span class="hx-glow" style="left:25%;top:25%;width:19.5%;height:11%"></span>
+          <span class="hx-glow" style="left:50%;top:25%;width:11%;height:11%"></span>
+          <span class="hx-glow is-soffit" style="left:17%;top:41%;width:45%;height:5%"></span>
+          <span class="hx-glow" style="left:23%;top:46%;width:36%;height:18%"></span>
+          <span class="hx-glow is-pool" style="left:0;top:70%;width:72%;height:24%"></span>
+        </div>
+        <div class="hx-fade" aria-hidden="true"></div>
+      </div>
+      <div class="hx-ui">
+        <nav class="hx-pills" id="hx-pills" aria-label="Categorias de obras"></nav>
+        <aside class="hx-card" id="hx-card" aria-label="Destaque">
+          <span class="hx-card-label" id="hx-card-label">JB Engenharia</span>
+          <h2 id="hx-card-title">Do projeto à entrega.</h2>
+          <p id="hero-note">Engenharia, planejamento e execução em cada detalhe.</p>
+          <div class="hx-chips" id="hero-stats"><div class="hero-stat"><b>Desde 2013</b><span>Experiência técnica</span></div><div class="hero-stat"><b>Mirabela / MG</b><span>Nosso ponto de partida</span></div><div class="hero-stat"><b>Atuação nacional</b><span>Vivência em vários estados</span></div></div>
+          <div class="hx-chips" id="hx-card-chips" hidden></div>
+          <div class="hx-card-foot"><span id="hx-card-foot-text">Eng. responsável</span><a class="hx-link js-whatsapp" id="hx-card-wa" data-message="engineer" href="https://wa.me/5538998630522" target="_blank" rel="noopener noreferrer">Falar com o engenheiro<svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></a><button type="button" class="hx-link" id="hx-card-open" hidden>Ver obra<svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></button></div>
+        </aside>
+        <div class="hx-copy">
+          <span class="hx-eyebrow" id="hero-eyebrow">ENGENHARIA COM PROPÓSITO</span>
+          <p class="hx-title" id="hero-title">Construindo o sonho <span class="muted-hero">da casa própria.</span></p>
+          <p class="hx-sub" id="hero-subtitle">Qualidade, compromisso técnico e confiança do projeto à entrega das chaves em Mirabela e região.</p>
+          <div class="hx-ctas"><a href="#obras" class="btn btn-light" id="hero-primary"><span>Conheça nossas obras</span><svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></a><a class="btn btn-glass js-whatsapp" data-message="quote" href="https://wa.me/5538998630522" target="_blank" rel="noopener noreferrer" id="hero-secondary"><svg class="icon sm"><use href="#ic-whatsapp"/></svg><span>Solicitar orçamento</span></a></div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="sobre"><div class="container about-grid"><div class="about-photo" id="about-photo" role="img" aria-label="Projeto de arquitetura e engenharia"><div class="about-plaque"><strong id="about-since">2013</strong><span>Experiência técnica desde</span></div></div><div class="about-copy"><span class="section-label">01 / QUEM SOMOS</span><h2 class="section-title" id="about-title">Engenharia feita com responsabilidade, do início ao fim.</h2><p class="intro" id="about-p1">Sediada em Mirabela/MG, a JB Engenharia e Construção LTDA reúne experiência técnica em projetos, obras e empreendimentos de diferentes portes.</p><p id="about-p2">À frente da empresa está <strong>João Batista Fonseca</strong>, engenheiro civil graduado desde 2013, com vivência em obras residenciais, Minha Casa Minha Vida, pavimentação, infraestrutura e obras emergenciais em diversos estados brasileiros.</p><div class="pill-list" id="about-values"><span class="pill"><svg class="icon"><use href="#ic-check"/></svg>Rigor técnico</span><span class="pill"><svg class="icon"><use href="#ic-check"/></svg>Transparência</span><span class="pill"><svg class="icon"><use href="#ic-check"/></svg>Compromisso com prazos</span></div><a class="btn btn-outline-dark js-whatsapp about-engineer-btn" data-message="engineer" href="https://wa.me/5538998630522" target="_blank" rel="noopener noreferrer" id="about-engineer-button"><svg class="icon"><use href="#ic-whatsapp"/></svg><span id="about-engineer-label">Falar com o engenheiro</span><svg class="icon sm arrow-mark"><use href="#ic-arrow"/></svg></a></div></div></section>
@@ -137,7 +242,7 @@
     function applyConfigs(){const e=state.empresa,h=state.inicio,c=state.contatos,a=state.aparencia;
       text('brand-extra','CONSTRUÇÃO LTDA');text('hero-eyebrow',h.eyebrow);const t=$('hero-title');clear(t);t.append(document.createTextNode((h.title||'').trim()+' '));const muted=document.createElement('span');muted.className='muted-hero';muted.textContent=h.title_highlight||'';t.append(muted);
       text('hero-subtitle',h.subtitle);text('hero-note',h.hero_note);text('hero-primary',h.primary_button||'Conheça nossas obras');$('hero-primary').append(icon('arrow','sm'));$('hero-secondary').querySelector('span').textContent=h.secondary_button||'Solicitar orçamento';
-      const hero=safePath(h.hero_image);if(hero)$('hero-media').style.backgroundImage=`url(${JSON.stringify(hero)})`;
+      const hero=safePath(h.hero_image);if(hero&&$('hero-media'))$('hero-media').style.backgroundImage=`url(${JSON.stringify(hero)})`;
       const stats=$('hero-stats');if(Array.isArray(h.stats)){clear(stats);h.stats.forEach(item=>{const d=document.createElement('div');d.className='hero-stat';const b=document.createElement('b');b.textContent=item.value||'';const sp=document.createElement('span');sp.textContent=item.label||'';d.append(b,sp);stats.append(d)})}
       text('about-title',e.about_title);text('about-p1',e.about_intro);text('about-p2',e.about_text);text('about-since',e.since);text('services-title',h.services_title);text('services-intro',h.services_intro);text('works-title',h.works_title);text('works-intro',h.works_intro);text('strength-title',h.strength_title);text('strength-intro',h.strength_intro);text('contact-title',h.contact_title);text('contact-description',h.contact_description);
       const photo=safePath(e.about_image);if(photo)$('about-photo').style.backgroundImage=`linear-gradient(0deg,#0007,#0000 45%),url(${JSON.stringify(photo)})`;
@@ -168,8 +273,37 @@
     $('modal-prev').addEventListener('click',()=>stepImage(-1));$('modal-next').addEventListener('click',()=>stepImage(1));$('modal-close').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(modal.getAttribute('aria-hidden')!=='false')return;if(e.key==='Escape')closeModal();if(e.key==='ArrowRight')stepImage(1);if(e.key==='ArrowLeft')stepImage(-1);if(e.key==='Tab'){const list=[...modal.querySelectorAll('button,a')].filter(el=>!el.hidden);const i=list.indexOf(document.activeElement);if(e.shiftKey&&i===0){e.preventDefault();list.at(-1)?.focus()}else if(!e.shiftKey&&i===list.length-1){e.preventDefault();list[0]?.focus()}}});
     const toggle=$('mobile-toggle'),nav=$('nav-items');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');const use=toggle.querySelector('use');use.setAttribute('href',open?'#ic-close':'#ic-menu')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.querySelector('use').setAttribute('href','#ic-menu')}));
     async function loadJSON(url){try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(String(r.status));return await r.json()}catch(e){console.warn('JB Engenharia: não foi possível carregar',url,e.message);return null}}
+    /* HERO v4.1 — encaixe do nome atrás da casa, pílulas de categoria, card de destaque e menu */
+    const heroCanvas=document.createElement('canvas').getContext('2d');
+    function heroLayout(){const stage=$('hx-stage'),word=$('hx-word'),sec=$('inicio');if(!stage||!word)return;
+      const w=stage.clientWidth,mobile=w<760,header=document.querySelector('.site-header'),navH=header?header.offsetHeight:88;sec.style.setProperty('--nav-h',navH+'px');
+      word.classList.toggle('is-stacked',mobile);word.style.fontSize='100px';
+      const widest=mobile?Math.max(...[...word.querySelectorAll('.hx-w')].map(s=>s.getBoundingClientRect().width)):word.querySelector('.hx-line').getBoundingClientRect().width;
+      const F=Math.min(100*w*(mobile?.9:.94)/Math.max(widest,1),mobile?170:430);word.style.fontSize=F+'px';
+      word.style.top=(navH+(mobile?16:Math.max(8,w*.01)))+'px';
+      const cs=getComputedStyle(word);heroCanvas.font=`${cs.fontWeight} ${F}px ${cs.fontFamily}`;const cap=heroCanvas.measureText('JBEH').actualBoundingBoxAscent||F*.72;
+      const st=stage.getBoundingClientRect(),baseline=word.querySelector('.hx-base').getBoundingClientRect().top-st.top;
+      const roofY=baseline-cap*.31,S=mobile?w*2:Math.max(w*1.14,900),Hs=S*933/1400,y=roofY-Hs*.036;let x=w*.5-S*(mobile?.4:.44);x=Math.min(0,Math.max(x,w-S));
+      sec.style.setProperty('--scene-w',S+'px');sec.style.setProperty('--scene-x',x+'px');sec.style.setProperty('--scene-y',y+'px');
+      const h=mobile?Math.min(y+Hs,roofY+Hs*.6):Math.min(Math.max(window.innerHeight,620),y+Hs);stage.style.height=Math.round(h)+'px';}
+    function goToCategory(cat){const sec=$('obras');if(sec)sec.scrollIntoView({behavior:'smooth'});const btn=[...document.querySelectorAll('#work-filters [data-filter]')].find(b=>b.dataset.filter===cat);if(btn)btn.click()}
+    function renderHeroExtras(){const pills=$('hx-pills');if(!pills)return;clear(pills);
+      const all=state.works.filter(w=>w.published!==false&&w.visible!==false);const counts={};all.forEach(w=>{if(w.category)counts[w.category]=(counts[w.category]||0)+1});
+      let cats=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3);const real=cats.length>0;if(!real)cats=[['Residencial',0],['Reformas',0],['Infraestrutura',0]];
+      cats.forEach(([cat,n],i)=>{const a=document.createElement('a');a.className='hx-pill';a.href=real?'#obras':'#servicos';const b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0');a.append(b,document.createTextNode(cat));if(real){const s=document.createElement('small');s.textContent=n+(n===1?' obra':' obras');a.append(s);a.addEventListener('click',e=>{e.preventDefault();goToCategory(cat)})}pills.append(a)});
+      const pick=[...all].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||Number(a.order??999)-Number(b.order??999))[0];
+      const chips=$('hx-card-chips'),open=$('hx-card-open');
+      if(pick){text('hx-card-label',pick.featured?'Obra em destaque':'Obra recente');text('hx-card-title',pick.title||'');text('hero-note',pick.location||cut(pick.short_description||pick.description,90));clear(chips);[pick.category,pick.area?String(pick.area).replace(/\s*m²?$/i,'')+' m²':'',pick.status].filter(Boolean).forEach(v=>{const c=document.createElement('span');c.textContent=v;chips.append(c)});
+        chips.hidden=false;$('hero-stats').hidden=true;$('hx-card-wa').hidden=true;open.hidden=false;text('hx-card-foot-text',pick.end_date?'Entrega '+dateBR(pick.end_date):'Portfólio JB');open.onclick=()=>openWork(pick,open)}
+      else{chips.hidden=true;$('hero-stats').hidden=false;$('hx-card-wa').hidden=false;open.hidden=true}
+      heroLayout();}
+    (function heroInit(){const header=document.querySelector('.site-header');const onScroll=()=>header&&header.classList.toggle('is-top',window.scrollY<40);onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+      let t;window.addEventListener('resize',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(heroLayout)});heroLayout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(heroLayout);window.addEventListener('load',heroLayout);
+      const tg=$('mobile-toggle');if(tg&&header)tg.addEventListener('click',()=>header.classList.toggle('menu-open',$('nav-items').classList.contains('is-open')));
+      const links=[...document.querySelectorAll('#nav-items a[href^="#"]')];if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+en.target.id)))}})},{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
+      renderHeroExtras();})();
     const modules=['empresa','inicio','contatos','servicos','diferenciais','depoimentos','aparencia'];
-    Promise.all([...modules.map(name=>loadJSON('/data/'+name+'.json')),loadJSON('/data/obras.json')]).then(results=>{modules.forEach((name,i)=>{const value=results[i];if(value&&typeof value==='object'&&!Array.isArray(value))state[name]={...defaults[name],...value}});state.works=Array.isArray(results.at(-1))?results.at(-1):[];applyConfigs()});
+    Promise.all([...modules.map(name=>loadJSON('/data/'+name+'.json')),loadJSON('/data/obras.json')]).then(results=>{modules.forEach((name,i)=>{const value=results[i];if(value&&typeof value==='object'&&!Array.isArray(value))state[name]={...defaults[name],...value}});state.works=Array.isArray(results.at(-1))?results.at(-1):[];applyConfigs();renderHeroExtras()});
     text('copyright','© '+new Date().getFullYear()+' JB Engenharia e Construção LTDA. Todos os direitos reservados.');renderServices();renderStrengths();renderWorks();
   })();
   </script>
